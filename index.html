@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es-MX" data-theme="light" data-scale="2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía IVA · Knock → Heathrow → México</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#14202E">
+
+<meta property="og:title" content="Guía IVA · Knock → México">
+<meta property="og:description" content="12 pasos simples para recuperar el IVA saliendo de Knock.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://victordelrosal.github.io/guia-knock-haidy/">
+<meta property="og:image" content="https://victordelrosal.github.io/guia-knock-haidy/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Guía IVA · Knock → México">
+<meta name="twitter:description" content="12 pasos simples para recuperar el IVA saliendo de Knock.">
+<meta name="twitter:image" content="https://victordelrosal.github.io/guia-knock-haidy/og-cover.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EDEAE1;
+  --paper-2:#E4E0D5;
+  --card:#F6F4EF;
+  --ink:#14202E;
+  --ink-soft:#4A5666;
+  --rule:#CFC9BB;
+  --magenta:#A82459;
+  --amber:#9C6410;
+  --green:#2C6B4E;
+  --red:#9E2E24;
+  --green-wash:#DDE7DF;
+  --red-wash:#F0DEDB;
+  --amber-wash:#F0E5D2;
+  --shadow:0 1px 0 rgba(20,32,46,.08), 0 12px 32px -20px rgba(20,32,46,.45);
+  --scale:1;
+}
+html[data-theme="dark"]{
+  --paper:#0D131B;
+  --paper-2:#121A24;
+  --card:#141C27;
+  --ink:#E9E5DA;
+  --ink-soft:#95A1B0;
+  --rule:#28323F;
+  --magenta:#F0679B;
+  --amber:#E0A044;
+  --green:#5DB88A;
+  --red:#E8756A;
+  --green-wash:#132B21;
+  --red-wash:#2C1815;
+  --amber-wash:#2A2114;
+  --shadow:0 1px 0 rgba(0,0,0,.5), 0 14px 36px -22px rgba(0,0,0,.9);
+}
+html[data-scale="1"]{--scale:1.15}
+html[data-scale="2"]{--scale:1.4}
+html[data-scale="3"]{--scale:1.7}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Source Serif 4",Georgia,"Times New Roman",serif;
+  font-size:calc(1.0625rem * var(--scale));
+  line-height:1.62;
+  transition:background .35s ease,color .35s ease;
+}
+h1,h2,h3,h4,.ui{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+
+/* ---------- toolbar ---------- */
+.bar{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;
+  padding:.7rem clamp(1rem,4vw,2.5rem);
+  background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--rule);
+}
+.brand-mark{display:flex;flex-shrink:0}
+.brand-mark svg{display:block;border-radius:6px}
+.bar-id{
+  font-family:"JetBrains Mono",monospace;
+  font-size:calc(.7rem * var(--scale));
+  letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-soft);margin-right:auto;white-space:nowrap;
+}
+.ctrl{display:flex;align-items:center;gap:.3rem;border:1px solid var(--rule);border-radius:999px;padding:.25rem;background:var(--card)}
+.ctrl-lbl{
+  font-family:"JetBrains Mono",monospace;font-size:.62rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-soft);padding:0 .5rem 0 .6rem;
+}
+button{font-family:Archivo,sans-serif;cursor:pointer;color:inherit;background:none;border:0}
+.sz{
+  width:2.3rem;height:2.3rem;border-radius:999px;font-weight:700;
+  color:var(--ink-soft);transition:background .18s,color .18s;line-height:1;
+}
+.sz:hover{background:var(--paper-2)}
+.sz[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.sz.s1{font-size:.8rem}.sz.s2{font-size:1.05rem}.sz.s3{font-size:1.35rem}
+.theme{
+  display:flex;align-items:center;gap:.45rem;height:2.3rem;padding:0 1rem;
+  border-radius:999px;border:1px solid var(--rule);background:var(--card);
+  font-size:.78rem;font-weight:600;letter-spacing:.02em;
+}
+.theme:hover{background:var(--paper-2)}
+:focus-visible{outline:2.5px solid var(--magenta);outline-offset:3px;border-radius:4px}
+
+/* ---------- shell ---------- */
+.wrap{max-width:56rem;margin:0 auto;padding:0 clamp(1rem,5vw,2.5rem) 6rem}
+
+/* ---------- hero: boarding pass ---------- */
+.pass{
+  margin:clamp(1.5rem,5vw,3rem) 0 2.5rem;
+  border:1.5px solid var(--ink);border-radius:14px;overflow:hidden;
+  background:var(--card);box-shadow:var(--shadow);
+}
+.pass-top{
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  padding:.7rem 1.25rem;border-bottom:1.5px dashed var(--rule);
+  font-family:"JetBrains Mono",monospace;font-size:calc(.66rem * var(--scale));
+  letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);
+}
+.pass-body{padding:clamp(1.25rem,4vw,2.25rem)}
+.route{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;margin-bottom:1.1rem}
+.iata{
+  font-family:Archivo,sans-serif;font-weight:800;
+  font-size:calc(2.6rem * var(--scale));line-height:.9;letter-spacing:-.03em;
+}
+.arrow{color:var(--magenta);font-size:calc(1.5rem * var(--scale));font-weight:700;line-height:1}
+.iata.dim{color:var(--ink-soft)}
+h1{
+  font-size:calc(2.05rem * var(--scale));line-height:1.08;
+  letter-spacing:-.025em;font-weight:800;margin:0 0 .6rem;
+}
+.dek{color:var(--ink-soft);font-size:calc(.98rem * var(--scale));margin:0;max-width:46ch}
+.pass-foot{
+  display:flex;gap:.5rem;flex-wrap:wrap;
+  padding:.85rem 1.25rem;border-top:1.5px dashed var(--rule);background:var(--paper-2);
+}
+
+/* ---------- confidence stamps ---------- */
+.chip{
+  display:inline-flex;align-items:center;gap:.4rem;
+  font-family:"JetBrains Mono",monospace;font-weight:700;
+  font-size:calc(.63rem * var(--scale));letter-spacing:.1em;text-transform:uppercase;
+  padding:.3rem .6rem;border-radius:4px;border:1.5px solid currentColor;
+  vertical-align:middle;
+}
+.c-g{color:var(--green);background:var(--green-wash)}
+.c-a{color:var(--amber);background:var(--amber-wash)}
+.c-r{color:var(--red);background:var(--red-wash)}
+
+/* ---------- sections ---------- */
+section{margin-top:clamp(2.5rem,7vw,4rem);scroll-margin-top:5rem}
+.eyebrow{
+  font-family:"JetBrains Mono",monospace;font-size:calc(.68rem * var(--scale));
+  letter-spacing:.2em;text-transform:uppercase;color:var(--magenta);
+  margin:0 0 .5rem;font-weight:700;
+}
+h2{
+  font-size:calc(1.6rem * var(--scale));line-height:1.15;letter-spacing:-.02em;
+  font-weight:700;margin:0 0 1rem;padding-bottom:.6rem;border-bottom:1.5px solid var(--rule);
+}
+h3{
+  font-size:calc(1.08rem * var(--scale));line-height:1.3;font-weight:700;
+  margin:2rem 0 .6rem;letter-spacing:-.005em;
+}
+p{margin:0 0 1rem}
+strong{font-weight:600}
+a{color:var(--magenta)}
+
+/* ---------- signature: customs channels ---------- */
+.channels{display:grid;gap:1rem;grid-template-columns:1fr;margin:1.5rem 0}
+@media(min-width:44rem){.channels{grid-template-columns:1fr 1fr}}
+.channel{border-radius:12px;padding:clamp(1.1rem,3.5vw,1.6rem);border:2px solid currentColor}
+.ch-red{color:var(--red);background:var(--red-wash)}
+.ch-green{color:var(--green);background:var(--green-wash)}
+.ch-tag{
+  font-family:"JetBrains Mono",monospace;font-size:calc(.64rem * var(--scale));
+  letter-spacing:.18em;text-transform:uppercase;font-weight:700;margin:0 0 .5rem;
+}
+.ch-date{
+  font-family:Archivo,sans-serif;font-weight:800;
+  font-size:calc(1.5rem * var(--scale));line-height:1.06;letter-spacing:-.02em;margin:0 0 .5rem;
+}
+.ch-note{margin:0;color:var(--ink);font-size:calc(.92rem * var(--scale));opacity:.85}
+
+/* ---------- blocks ---------- */
+.note{
+  border-left:3px solid var(--magenta);background:var(--card);
+  padding:1rem 1.15rem;margin:1.5rem 0;border-radius:0 8px 8px 0;
+}
+.note.warn{border-left-color:var(--amber)}
+.note.stop{border-left-color:var(--red)}
+.note > :last-child{margin-bottom:0}
+.kicker{
+  font-family:"JetBrains Mono",monospace;font-size:calc(.65rem * var(--scale));
+  letter-spacing:.16em;text-transform:uppercase;font-weight:700;
+  display:block;margin-bottom:.4rem;color:var(--ink-soft);
+}
+
+.tbl{overflow-x:auto;margin:1.25rem 0;border:1px solid var(--rule);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:30rem}
+th,td{padding:.7rem .9rem;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top;font-size:calc(.93rem * var(--scale))}
+th{
+  font-family:Archivo,sans-serif;font-weight:700;font-size:calc(.72rem * var(--scale));
+  letter-spacing:.09em;text-transform:uppercase;color:var(--ink-soft);background:var(--paper-2);
+}
+tr:last-child td{border-bottom:0}
+
+ul,ol{margin:0 0 1rem;padding-left:1.3rem}
+li{margin-bottom:.45rem}
+li::marker{color:var(--magenta)}
+
+.steps{list-style:none;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding-left:3rem;margin-bottom:1.1rem}
+.steps li::before{
+  content:counter(s,decimal-leading-zero);position:absolute;left:0;top:.1em;
+  font-family:"JetBrains Mono",monospace;font-weight:700;
+  font-size:calc(.8rem * var(--scale));color:var(--magenta);
+  border:1.5px solid var(--rule);border-radius:6px;padding:.15rem .4rem;background:var(--card);
+}
+
+.say{
+  font-family:"JetBrains Mono",monospace;font-size:calc(.85rem * var(--scale));
+  line-height:1.55;background:var(--paper-2);border:1px dashed var(--rule);
+  border-radius:8px;padding:.85rem 1rem;margin:.5rem 0 1.25rem;
+}
+
+.check{list-style:none;padding:0}
+.check li{position:relative;padding-left:2rem}
+.check li::before{
+  content:"";position:absolute;left:0;top:.42em;width:1.05rem;height:1.05rem;
+  border:1.5px solid var(--ink-soft);border-radius:4px;
+}
+
+.tel{
+  display:inline-block;font-family:"JetBrains Mono",monospace;font-weight:700;
+  font-size:calc(1.05rem * var(--scale));letter-spacing:.02em;
+  padding:.3rem .7rem;border:1.5px solid var(--magenta);border-radius:6px;
+  color:var(--magenta);text-decoration:none;
+}
+
+.close{
+  margin-top:clamp(2.5rem,7vw,4rem);padding:clamp(1.4rem,4vw,2rem);
+  border:2px solid var(--ink);border-radius:14px;background:var(--card);
+}
+.close p{font-size:calc(1.08rem * var(--scale));margin:0;font-weight:600;line-height:1.45}
+
+footer{
+  margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--rule);
+  font-family:"JetBrains Mono",monospace;font-size:calc(.68rem * var(--scale));
+  letter-spacing:.06em;color:var(--ink-soft);line-height:1.8;
+}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+  .bar{display:none}
+  body{background:#fff;color:#000;font-size:10.5pt}
+  .pass,.note,.channel,.close,.tbl{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <span class="brand-mark" aria-hidden="true">
+    <svg width="26" height="26" viewBox="0 0 100 100">
+      <rect width="100" height="100" rx="22" fill="#14202E"/>
+      <rect x="20" y="44" width="34" height="13" fill="#F6F4EF"/>
+      <path d="M54 30 L54 70 L82 50 Z" fill="#F6F4EF"/>
+      <circle cx="79" cy="23" r="10" fill="#A82459"/>
+    </svg>
+  </span>
+  <span class="bar-id">NOC → LHR → MEX</span>
+
+  <div class="ctrl">
+    <span class="ctrl-lbl">Texto</span>
+    <button class="sz s1" data-sz="1" aria-pressed="false" aria-label="Texto normal">A</button>
+    <button class="sz s2" data-sz="2" aria-pressed="true" aria-label="Texto grande">A</button>
+    <button class="sz s3" data-sz="3" aria-pressed="false" aria-label="Texto muy grande">A</button>
+  </div>
+
+  <button class="theme ui" id="themeBtn" aria-pressed="false">
+    <span id="themeIcon">◐</span><span id="themeTxt">Modo oscuro</span>
+  </button>
+</div>
+
+<div class="wrap">
+
+  <div class="pass">
+    <div class="pass-top">
+      <span>Devolución de IVA · Tax Free</span>
+      <span>Sales mañana</span>
+    </div>
+    <div class="pass-body">
+      <div class="route">
+        <span class="iata">NOC</span><span class="arrow">→</span>
+        <span class="iata dim">LHR</span><span class="arrow">→</span>
+        <span class="iata dim">MEX</span>
+      </div>
+      <h1>12 pasos para tu IVA en Knock</h1>
+      <p class="dek">Para Haidy. Todo se hace en Knock, antes de volar. En Heathrow ya no cuenta.</p>
+    </div>
+  </div>
+
+  <div class="note stop">
+    <span class="kicker">Solo si algo costó €2,000 o más (un solo artículo)</span>
+    <p>Ese debe mostrarse a un oficial de Aduanas, no va en el buzón. Llama ya: <a class="tel" href="tel:+353949368100">+353 94 936 8100</a> y pregunta: <em>"I have a Tax Free purchase over €2,000, how do I get it stamped at Ireland West Airport?"</em></p>
+  </div>
+
+  <section>
+    <h2>Tus 12 pasos</h2>
+    <ol class="steps">
+      <li><strong>Junta tus formularios Tax Free</strong> (no el recibo solo) + el recibo original de cada uno.</li>
+      <li><strong>Revisa que estén completos y firmados</strong>, con tu nombre, pasaporte, y número de tarjeta.</li>
+      <li><strong>Llega a Knock 3 horas antes</strong> de tu vuelo.</li>
+      <li><strong>Haz check-in con la aerolínea primero.</strong></li>
+      <li>Pide que documenten tu maleta <strong>directo hasta México</strong>.</li>
+      <li>Paga la tasa de aeropuerto: <strong>€10</strong>, antes de seguridad.</li>
+      <li>Antes de seguridad, <strong>mira 30 segundos</strong> si hay un buzón "Tax Free" ahí mismo.</li>
+      <li>Pasa seguridad.</li>
+      <li>En salidas, busca el buzón <strong>"Planet Tax Free"</strong>.</li>
+      <li>Mete formulario + recibo original en el sobre, como diga el formulario.</li>
+      <li><strong>Toma foto</strong> del sobre y del buzón antes de depositar.</li>
+      <li><strong>Deposita y guarda tu código</strong> de rastreo. El dinero llega a tu tarjeta en unas semanas.</li>
+    </ol>
+  </section>
+
+  <div class="close">
+    <p>Eso es todo. Formulario completo, buzón de Planet, foto, código. Listo.</p>
+  </div>
+
+  <footer>
+    Guía verificada en julio de 2026 · los procedimientos de aeropuerto cambian; confirma en el momento
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+
+  document.querySelectorAll('.sz').forEach(function(b){
+    b.addEventListener('click', function(){
+      root.setAttribute('data-scale', b.dataset.sz);
+      document.querySelectorAll('.sz').forEach(function(o){
+        o.setAttribute('aria-pressed', String(o === b));
+      });
+    });
+  });
+
+  var btn  = document.getElementById('themeBtn'),
+      icon = document.getElementById('themeIcon'),
+      txt  = document.getElementById('themeTxt');
+
+  btn.addEventListener('click', function(){
+    var dark = root.getAttribute('data-theme') === 'dark';
+    root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    btn.setAttribute('aria-pressed', String(!dark));
+    icon.textContent = dark ? '◐' : '◑';
+    txt.textContent  = dark ? 'Modo oscuro' : 'Modo claro';
+  });
+})();
+</script>
+</body>
+</html>
